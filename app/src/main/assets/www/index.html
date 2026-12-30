@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Batter Auto</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b0d12'/><path d='M12 38c0-10 8-18 20-18s20 8 20 18v4c0 3-2 5-5 5h-3V40H20v7h-3c-3 0-5-2-5-5z' fill='%233ddc97'/></svg>" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">Xiaomi 17T Pro · Android Auto</p>
+        <h1>Batter Auto</h1>
+      </div>
+      <button class="ghost" id="refreshBtn" type="button">Actualizar</button>
+    </header>
+
+    <main>
+      <section class="panel active" id="panel-home">
+        <article class="hero">
+          <p class="kicker">Compañero para el coche</p>
+          <h2>Ajusta lo que Google y HyperOS sí te dejan cambiar</h2>
+          <p>El diseño interno de Android Auto lo dibuja Google. Esta app te deja elegir un estilo visual, preparar el fondo del coche, revisar el rendimiento de Maps y Waze, y dejar Gemini como asistente del botón de voz.</p>
+        </article>
+
+        <div class="status-grid" id="statusGrid"></div>
+
+        <article class="card">
+          <h3>Qué puede hacer esta app</h3>
+          <ul class="plain">
+            <li>Aplicar un fondo inspirado en Nothing OS, Pixel, iPhone o HyperOS 4.</li>
+            <li>Detectar si Android Auto, Maps, Waze o Play Services están limitados por batería.</li>
+            <li>Abrir los ajustes exactos de HyperOS, Android Auto y Gemini.</li>
+          </ul>
+        </article>
+
+        <article class="card warn">
+          <h3>Qué no puede hacer una app normal</h3>
+          <ul class="plain">
+            <li>Sustituir la interfaz de Android Auto por un tema completo de otro sistema.</li>
+            <li>Forzar 60 fps si la pantalla del coche o el cable/Wi-Fi no lo permiten.</li>
+            <li>Interceptar el botón del volante para saltarse el asistente de Google.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-styles">
+        <article class="hero compact">
+          <p class="kicker">Estilos</p>
+          <h2>Elige cómo quieres ver el coche</h2>
+          <p>La vista previa muestra el ambiente de cada estilo. En el coche, Android Auto puede usar el fondo del teléfono. El menú, la barra y Maps siguen siendo de Google.</p>
+        </article>
+
+        <div class="car-stage" id="carStage" data-style="default">
+          <div class="car-screen">
+            <div class="car-rail">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="car-map">
+              <div class="road"></div>
+              <div class="pin"></div>
+            </div>
+            <div class="car-media">
+              <strong>En ruta</strong>
+              <small>Maps · 18 min</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="style-list" id="styleList"></div>
+
+        <div class="row">
+          <button class="primary" id="applyStyleBtn" type="button">Usar este estilo</button>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="autoWallpaper" />
+          <span>Aplicar este fondo al entrar en modo coche</span>
+        </label>
+
+        <article class="card">
+          <h3>Para verlo en el coche</h3>
+          <ol>
+            <li>Pulsa <strong>Usar este estilo</strong>.</li>
+            <li>Conecta Android Auto y abre Ajustes en la pantalla del coche.</li>
+            <li>Activa <strong>Usar el fondo del teléfono en Android Auto</strong>.</li>
+            <li>Si quieres, reordena las apps del launcher desde el móvil.</li>
+          </ol>
+          <div class="row">
+            <button class="primary" type="button" data-open="android_auto">Abrir ajustes de Android Auto</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="panel-perf">
+        <article class="hero compact">
+          <p class="kicker">Rendimiento</p>
+          <h2>Saca más fluidez a Maps y Waze</h2>
+          <p>El Xiaomi 17T Pro tiene GPU de sobra. En HyperOS, Android Auto suele ir a tirones porque el sistema recorta batería, o porque el coche recibe un vídeo demasiado pesado. Maps suele ir más fino que Waze porque Google lo integra mejor.</p>
+        </article>
+
+        <div class="diag-list" id="diagList"></div>
+
+        <article class="card">
+          <h3>Ajustes que más se notan</h3>
+          <ol>
+            <li>Deja Android Auto, Maps, Waze y Servicios de Google Play en <strong>Sin restricciones</strong>.</li>
+            <li>Activa el inicio automático de esas apps.</li>
+            <li>Si vas por Wi-Fi y hay cortes, prueba un cable USB de datos.</li>
+            <li>En Android Auto, toca 10 veces la versión, entra en desarrollador y baja la resolución de vídeo si el coche va justo.</li>
+            <li>Usa el modo rendimiento del teléfono mientras conduces, y cierra apps pesadas.</li>
+          </ol>
+        </article>
+
+        <div class="actions">
+          <button class="primary" type="button" data-open="android_auto">Ajustes de Android Auto</button>
+          <button class="secondary" type="button" data-open="battery">Optimización de batería</button>
+          <button class="secondary" type="button" data-open="xiaomi_autostart">Inicio automático Xiaomi</button>
+          <button class="secondary" type="button" data-open="xiaomi_battery" data-pkg="com.google.android.projection.gearhead">Batería de Android Auto</button>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-gemini">
+        <article class="hero compact">
+          <p class="kicker">Voz</p>
+          <h2>Que el botón del coche abra Gemini</h2>
+          <p>En España, Gemini ya puede usarse en Android Auto. El botón del volante abre el asistente digital del teléfono. Si ese asistente sigue siendo el Asistente de Google clásico, verás el micrófono antiguo en lugar de Gemini.</p>
+        </article>
+
+        <div class="diag-list" id="geminiDiag"></div>
+
+        <article class="card">
+          <h3>Pasos en HyperOS 4</h3>
+          <ol>
+            <li>Instala o actualiza la app Gemini.</li>
+            <li>Abre Ajustes → Google → Todos los servicios → Búsqueda, Asistente y voz.</li>
+            <li>Entra en Asistente de Google → Asistentes digitales de Google.</li>
+            <li>Elige <strong>Gemini</strong> y confirma el cambio.</li>
+            <li>Comprueba que la app de asistencia predeterminada es Google.</li>
+            <li>Conecta el coche, mantén pulsado el botón de voz y espera el tono.</li>
+          </ol>
+        </article>
+
+        <div class="actions">
+          <button class="primary" type="button" data-open="gemini">Abrir Gemini</button>
+          <button class="secondary" type="button" data-open="google_app">Abrir app de Google</button>
+          <button class="secondary" type="button" data-open="default_apps">Apps predeterminadas</button>
+          <button class="secondary" type="button" data-open="voice_input">Entrada de voz</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="home" type="button">Inicio</button>
+      <button class="tab" data-tab="styles" type="button">Estilos</button>
+      <button class="tab" data-tab="perf" type="button">Rendimiento</button>
+      <button class="tab" data-tab="gemini" type="button">Gemini</button>
+    </nav>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
