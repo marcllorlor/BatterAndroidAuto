@@ -44,21 +44,24 @@ El botón del coche abre el asistente digital del teléfono. Para que salga Gemi
 3. Comprueba que la app de asistencia predeterminada es Google.
 4. Conecta el coche y mantén pulsado el botón de voz.
 
-## Compilar e instalar
+## Instalar
+
+El APK listo para instalar está en la raíz del proyecto: `BatterAuto.apk`.
+
+En el Xiaomi:
+
+1. Copia `BatterAuto.apk` al teléfono.
+2. Permite instalar apps de orígenes desconocidos para el explorador de archivos.
+3. Abre Batter Auto y concede el cambio de fondo si Android lo pide.
+
+## Compilar
 
 Necesitas Android Studio o el SDK de Android, y JDK 17 o superior.
 
 ```bash
 ./gradlew assembleDebug
+cp app/build/outputs/apk/debug/app-debug.apk BatterAuto.apk
 ```
-
-El APK queda en `app/build/outputs/apk/debug/app-debug.apk`.
-
-En el Xiaomi:
-
-1. Copia el APK al teléfono.
-2. Permite instalar apps de orígenes desconocidos para el explorador de archivos.
-3. Abre Batter Auto y concede el cambio de fondo si Android lo pide.
 
 ## Límites
 
